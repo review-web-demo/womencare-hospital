@@ -221,14 +221,21 @@
     ctx.fillStyle = bgGrad;
     ctx.fillRect(0, 0, w, h);
 
-    // Concentric protective aura rings expanding with scroll
+    // Concentric protective aura rings (3D orbital tilt when 3D mode enabled)
+    const is3DOrbit = document.getElementById('toggle3DCanvas')?.checked ?? true;
     for (let i = 0; i < 4; i++) {
       const baseR = 68 + i * 36 + scrollProgress * 28 + Math.sin(ambientTick + i) * 4;
       ctx.beginPath();
-      ctx.arc(cx, cy, baseR, 0, Math.PI * 2);
+      if (is3DOrbit) {
+        const tiltY = 0.48 + Math.sin(scrollProgress * Math.PI + i * 0.6) * 0.32;
+        const rot = scrollProgress * 1.4 + i * 0.45 + ambientTick * 0.18;
+        ctx.ellipse(cx, cy, baseR, baseR * tiltY, rot, 0, Math.PI * 2);
+      } else {
+        ctx.arc(cx, cy, baseR, 0, Math.PI * 2);
+      }
       ctx.strokeStyle = i % 2 === 0
-        ? `rgba(244, 182, 198, ${0.32 - i * 0.06})`
-        : `rgba(125, 211, 199, ${0.28 - i * 0.05})`;
+        ? `rgba(244, 182, 198, ${0.34 - i * 0.06})`
+        : `rgba(125, 211, 199, ${0.3 - i * 0.05})`;
       ctx.lineWidth = 1.6;
       ctx.stroke();
     }
@@ -400,4 +407,141 @@
     bookingSuccess.classList.add('visible');
     bookingForm.reset();
   });
+
+  /* ------------------------------------------------------------------------
+     7. Live Theme & 3D Animation Preview Switcher
+     ------------------------------------------------------------------------ */
+  const previewPill = document.getElementById('previewTogglePill');
+  const previewPanel = document.getElementById('previewPanel');
+  const themeButtons = document.querySelectorAll('[data-set-theme]');
+  const toggle3DDepth = document.getElementById('toggle3DDepth');
+  const toggle3DTilt = document.getElementById('toggle3DTilt');
+
+  previewPill?.addEventListener('click', () => {
+    previewPanel?.classList.toggle('open');
+  });
+
+  themeButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const theme = btn.dataset.setTheme;
+      themeButtons.forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      if (theme === 'plum-rose') {
+        document.documentElement.removeAttribute('data-theme');
+      } else {
+        document.documentElement.setAttribute('data-theme', theme);
+      }
+    });
+  });
+
+  toggle3DDepth?.addEventListener('change', (e) => {
+    document.body.classList.toggle('anim-3d-depth', e.target.checked);
+  });
+
+  // 3D Interactive Card Tilt on Hover
+  const tiltCards = document.querySelectorAll('.dept-card, .doctor-card, .feature-box');
+  tiltCards.forEach((card) => {
+    card.addEventListener('mousemove', (e) => {
+      if (!(toggle3DTilt?.checked ?? true) || window.innerWidth < 768) return;
+      const rect = card.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      card.style.transform = `perspective(900px) rotateX(${(-y * 9).toFixed(2)}deg) rotateY(${(x * 9).toFixed(2)}deg) translateY(-6px)`;
+    });
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = '';
+    });
+  });
+
+  /* ------------------------------------------------------------------------
+     8. 3D Hero: 30-Tick Semicircle Gauge, Pointer Parallax & Autoplay Recovery
+     ------------------------------------------------------------------------ */
+  const heroBgVideo = document.getElementById('heroBgVideo');
+  if (heroBgVideo) {
+    const resumeHeroVideo = () => {
+      if (heroBgVideo.paused) heroBgVideo.play().catch(() => {});
+    };
+    window.addEventListener('pointerdown', resumeHeroVideo, { once: true });
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) resumeHeroVideo();
+    });
+  }
+
+  // 30-tick 200-degree semicircle gauge
+  const gaugeTicksGroup = document.getElementById('gaugeTicks');
+  const gaugeBpmEl = document.getElementById('gaugeBpm');
+  if (gaugeTicksGroup && gaugeBpmEl) {
+    const totalTicks = 30;
+    const litCount = Math.round(totalTicks * 0.72); // 72% lit in coral
+    const cx = 110;
+    const cy = 112;
+    const rOuter = 94;
+    const rInner = 78;
+    const startDeg = -190;
+    const spanDeg = 200;
+
+    const tickEls = [];
+    for (let i = 0; i < totalTicks; i++) {
+      const deg = startDeg + (i / (totalTicks - 1)) * spanDeg;
+      const rad = (deg * Math.PI) / 180;
+      const x1 = cx + Math.cos(rad) * rInner;
+      const y1 = cy + Math.sin(rad) * rInner;
+      const x2 = cx + Math.cos(rad) * rOuter;
+      const y2 = cy + Math.sin(rad) * rOuter;
+      const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+      line.setAttribute('x1', x1.toFixed(1));
+      line.setAttribute('y1', y1.toFixed(1));
+      line.setAttribute('x2', x2.toFixed(1));
+      line.setAttribute('y2', y2.toFixed(1));
+      line.setAttribute('class', 'gauge-tick');
+      gaugeTicksGroup.appendChild(line);
+      tickEls.push(line);
+    }
+
+    // Light ticks one by one & count up score over 1.4s easeOutCubic
+    const targetScore = 98;
+    const animStart = performance.now() + 380;
+    const duration = 1400;
+
+    function animateGauge(now) {
+      if (now < animStart) {
+        requestAnimationFrame(animateGauge);
+        return;
+      }
+      const p = Math.min(1, (now - animStart) / duration);
+      const eased = 1 - Math.pow(1 - p, 3);
+      gaugeBpmEl.textContent = Math.round(targetScore * eased);
+      const activeTicks = Math.round(litCount * eased);
+      for (let i = 0; i < activeTicks; i++) {
+        tickEls[i]?.classList.add('lit');
+      }
+      if (p < 1) requestAnimationFrame(animateGauge);
+    }
+    requestAnimationFrame(animateGauge);
+  }
+
+  // Pointer-tracking parallax for frosted glass HUD cards (4-14px depth)
+  const glassCards = document.querySelectorAll('.hero-3d-stage .glass-pop[data-depth]');
+  if (glassCards.length && !prefersReducedMotion && !isTouchDevice) {
+    let ptrX = 0;
+    let ptrY = 0;
+    let curX = 0;
+    let curY = 0;
+
+    window.addEventListener('pointermove', (e) => {
+      ptrX = (e.clientX / window.innerWidth - 0.5) * 2;
+      ptrY = (e.clientY / window.innerHeight - 0.5) * 2;
+    }, { passive: true });
+
+    function parallaxLoop() {
+      curX += (ptrX - curX) * 0.08;
+      curY += (ptrY - curY) * 0.08;
+      glassCards.forEach((el) => {
+        const depth = parseFloat(el.dataset.depth) || 8;
+        el.style.translate = `${(curX * depth).toFixed(2)}px ${(curY * depth).toFixed(2)}px`;
+      });
+      requestAnimationFrame(parallaxLoop);
+    }
+    requestAnimationFrame(parallaxLoop);
+  }
 })();

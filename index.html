@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Serene Women's Care Hospital — Maternity, Gynecology &amp; Fertility</title>
+  <title>Hospital — Women's Care, Maternity &amp; Gynecology</title>
   <meta name="description" content="Compassionate, modern healthcare dedicated exclusively to women, mothers, and newborns. Maternity, Gynecology, IVF &amp; Level-III NICU." />
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter+Tight:wght@700;800&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="css/style.css" />
 </head>
-<body>
+<body class="anim-3d-depth">
 
   <!-- =======================================================================
        Minimal Ambient Background Graphic Motion Layer
@@ -45,16 +45,9 @@
        ======================================================================= -->
   <header class="site-header" id="siteHeader">
     <div class="container nav-inner">
-      <a href="#home" class="brand-logo" aria-label="Serene Women's Care Home">
-        <span class="brand-mark">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 21s-7-4.5-9.5-9.2C.4 7.8 3 3.5 7.2 3.5c2.2 0 4.1 1.2 4.8 3 .7-1.8 2.6-3 4.8-3 4.2 0 6.8 4.3 4.7 8.3C19 16.5 12 21 12 21z"/>
-          </svg>
-        </span>
-        <span>
-          Serene
-          <span class="brand-sub">Women's Care</span>
-        </span>
+      <a href="#home" class="brand-logo" aria-label="Hospital Home">
+        <img src="assets/logo.png" alt="Hospital Logo" class="brand-logo-img" />
+        <span>Hospital</span>
       </a>
 
       <ul class="nav-links" id="navLinks">
@@ -84,7 +77,7 @@
 
   <main>
     <!-- =====================================================================
-         WP: Template Part - Hero Section
+         WP: Template Part - Clean Editorial Hero + Clear Video Showcase
          ===================================================================== -->
     <section class="hero" id="home">
       <div class="container hero-grid">
@@ -103,19 +96,14 @@
           </p>
 
           <div class="hero-cta-group">
-            <a href="#departments" class="btn btn-primary">
-              Explore Departments
+            <button class="btn btn-primary open-booking-btn" type="button">
+              Book Appointment
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
                 <path d="M5 12h14M13 5l7 7-7 7"/>
               </svg>
-            </a>
-            <a href="#journey" class="btn btn-secondary">
-              <span class="play-btn-circle">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
-                  <polygon points="6,4 20,12 6,20"/>
-                </svg>
-              </span>
-              Interactive Care Tour
+            </button>
+            <a href="#departments" class="btn btn-secondary">
+              Explore Departments
             </a>
           </div>
 
@@ -134,53 +122,9 @@
         </div>
 
         <div class="hero-visual" data-reveal>
-          <div class="hero-blob-bg"></div>
-
-          <div class="hero-arch-frame">
-            <img src="assets/hero-doctor.jpg" alt="Senior Female Gynecologist at Serene Women's Care Hospital" />
+          <div class="hero-video-card">
+            <video id="heroBgVideo" src="assets/women-care-journey.mp4" poster="assets/hero-doctor.jpg" autoplay muted loop playsinline></video>
           </div>
-
-          <div class="float-card top-right" data-parallax="0.06">
-            <div class="float-icon rose">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
-                <circle cx="9" cy="7" r="4"/>
-                <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
-                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
-              </svg>
-            </div>
-            <div>
-              <strong>45+ Female</strong>
-              <span>Senior Specialists</span>
-            </div>
-          </div>
-
-          <div class="float-card mid-right" data-parallax="-0.04">
-            <div class="float-icon teal">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
-              </svg>
-            </div>
-            <div>
-              <strong>Level-III NICU</strong>
-              <span>24/7 Newborn Care</span>
-            </div>
-          </div>
-
-          <div class="float-card bottom-left" data-parallax="0.05">
-            <div class="float-icon teal">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-                <path d="M9 12l2 2 4-4"/>
-              </svg>
-            </div>
-            <div>
-              <strong>18+ Years</strong>
-              <span>Trusted Maternal Care</span>
-            </div>
-          </div>
-
-          <span class="script-tagline">Her Health, Our Promise</span>
         </div>
       </div>
     </section>
@@ -348,7 +292,7 @@
           <div class="video-tour-overlay">
             <div class="video-tour-badge">
               <span class="eyebrow-dot"></span>
-              <span>Serene Birthing &amp; Recovery Suites</span>
+              <span>Birthing &amp; Recovery Suites</span>
             </div>
             <button class="video-toggle-btn" id="videoToggleBtn" type="button" aria-label="Pause or Play Video">
               <span id="videoToggleIcon">❚❚</span>
@@ -366,7 +310,7 @@
       <div class="container about-grid">
         <div class="about-media" data-reveal>
           <div class="about-photo">
-            <img src="assets/hospital-exterior.jpg" alt="Serene Women's Care Hospital Modern Facility" />
+            <img src="assets/hospital-exterior.jpg" alt="Hospital Modern Facility" />
           </div>
           <div class="about-badge" data-parallax="0.04">
             <div class="float-icon rose">
@@ -382,7 +326,7 @@
         </div>
 
         <div class="about-content" data-reveal>
-          <span class="eyebrow">About Serene Hospital</span>
+          <span class="eyebrow">About Hospital</span>
           <h2 class="section-title">A Sanctuary of <span class="highlight">Modern Medicine</span> &amp; Empathy</h2>
           <p class="section-desc">
             Designed exclusively around women's comfort, privacy, and safety. We combine hotel-grade recovery suites with advanced surgical and neonatal infrastructure so families feel supported at every step.
@@ -521,7 +465,7 @@
     <section class="section-pad" id="why-us" style="padding-top: 20px;">
       <div class="container why-grid">
         <div data-reveal>
-          <span class="eyebrow">Why Choose Serene</span>
+          <span class="eyebrow">Why Choose Us</span>
           <h2 class="section-title">Gentle Care, <span class="highlight">Uncompromised</span> Safety</h2>
           <p class="section-desc">
             Every detail — from acoustic-calm birthing rooms to 24/7 emergency readiness — is built around dignity, transparency, and clinical trust.
@@ -589,15 +533,11 @@
       <div class="footer-grid">
         <div class="footer-col">
           <a href="#home" class="brand-logo" style="margin-bottom: 12px;">
-            <span class="brand-mark">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M12 21s-7-4.5-9.5-9.2C.4 7.8 3 3.5 7.2 3.5c2.2 0 4.1 1.2 4.8 3 .7-1.8 2.6-3 4.8-3 4.2 0 6.8 4.3 4.7 8.3C19 16.5 12 21 12 21z"/>
-              </svg>
-            </span>
-            <span>Serene Women's Care</span>
+            <img src="assets/logo.png" alt="Hospital Logo" class="brand-logo-img" />
+            <span>Hospital</span>
           </a>
           <p style="font-size:0.88rem; color:var(--clr-text-muted); max-width:30ch;">
-            Interactive HTML Demo — structured with modular sections ready for WordPress theme conversion.
+            Dedicated women's healthcare, maternity, gynecology, and neonatal care with modern clinical excellence.
           </p>
         </div>
 
@@ -625,15 +565,15 @@
           <h5>24/7 Helpline</h5>
           <ul>
             <li>Emergency: +91 98000 00000</li>
-            <li>Appointments: care@serenewomen.demo</li>
+            <li>Appointments: care@hospital.demo</li>
             <li>Open 24 Hours • 365 Days</li>
           </ul>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <span>© 2026 Serene Women's Care Hospital (Demo Preview).</span>
-        <span>Built for WordPress Migration • Smooth Scroll &amp; Flow-Ready Video Stage</span>
+        <span>© 2026 PrashalTech. All Rights Reserved.</span>
+        <span>Designed &amp; Developed by PrashalTech</span>
       </div>
     </div>
   </footer>
@@ -677,7 +617,7 @@
         <div class="float-icon teal" style="margin: 0 auto 14px; width: 56px; height: 56px;">✓</div>
         <h4>Request Received!</h4>
         <p style="font-size:0.92rem; color:var(--clr-text-muted); margin-top:6px;">
-          Thank you! In the live WordPress site, this connects directly to your WhatsApp / CRM / Booking plugin.
+          Thank you! Our care coordinator will call you shortly to confirm your appointment.
         </p>
         <button class="btn btn-secondary" id="doneBookingBtn" type="button" style="margin-top: 18px;">Close</button>
       </div>
